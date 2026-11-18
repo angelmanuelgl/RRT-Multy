@@ -390,6 +390,7 @@ bool RRTPlanner::step()
     const auto& qNear = tree_[nearest].q;
     LOG_TRACE("q_near: indice=", nearest, ", nodos=", tree_.size());
 
+
     //*****************13/11/2025*******************************************************
     //Steer: mover de q_near hacia q_rand con paso stepSize
     const auto qNew = steer(qNear, qRand, parameters_.stepSize);
@@ -403,6 +404,10 @@ bool RRTPlanner::step()
         LOG_TRACE("Arista RRT rechazada por colision: padre=", nearest);
         return false;
     }
+
+    // aqui debemos versi si es posible ir de qNear a qNew con el planificador local
+
+
 
     //Insertar nuevo nodo
     const int newIndex = static_cast<int>(tree_.size());

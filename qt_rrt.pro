@@ -24,6 +24,7 @@ SOURCES += \
     src/pruebas_rapido.cpp
 
 DISTFILES += \
+    .gitignore \
     README.md \
     Markdown.md \
     data/escenario1.in \
@@ -38,7 +39,10 @@ DISTFILES += \
     data/obstaculos6.in \
     data/escenario7.in \
     data/obstaculos7.in \
-    data/dataprueba/poligonos.in
+    data/dataprueba/poligonos.in \
+    data/dataprueba/escenario1_vo.in \
+    data/dataprueba/escenario2_vo.in \
+    data/dataprueba/escenario3_vo.in
 
 
 INCLUDEPATH += include

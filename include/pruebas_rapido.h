@@ -1,10 +1,11 @@
 #pragma once
 
-#include "Obstacle.h"
+#include "VO.h"
 
-#include <QOpenGLWidget>
 #include <QOpenGLFunctions>
-#include <vector>
+#include <QOpenGLWidget>
+#include <QElapsedTimer>
+#include <QTimer>
 
 class PruebasRapido : public QOpenGLWidget, protected QOpenGLFunctions {
 public:
@@ -15,6 +16,11 @@ protected:
     void resizeGL(int width, int height) override;
     void paintGL() override;
 
+private slots:
+    void advanceSimulation();
+
 private:
-    std::vector<PolygonObstacle> polygons_;
+    ORCA planner_;
+    QTimer timer_;
+    QElapsedTimer clock_;
 };

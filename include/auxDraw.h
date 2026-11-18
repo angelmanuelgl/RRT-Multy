@@ -16,6 +16,8 @@ struct Color {
 
 // Draws reusable world-space primitives. All functions require an active OpenGL context.
 void drawGrid();
+void drawObstacle(const PolygonObstacle& obstacle,
+                  const Color& fill = {0.48f, 0.52f, 0.58f, 0.58f});
 void drawObstacles(const std::vector<PolygonObstacle>& obstacles);
 void drawCircle(const Config& center, float radius, const Color& fill,
                 const Color& outline, int segments = 36);

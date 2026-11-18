@@ -31,21 +31,6 @@ void drawOutline(const Config& center, float radius, int segments) {
     glEnd();
 }
 
-void drawObstacle(const PolygonObstacle& obstacle) {
-    glColor4f(0.48f, 0.52f, 0.58f, 0.58f);
-    glBegin(GL_TRIANGLES);
-    for (const auto& triangle : obstacle.triangles)
-        for (const auto& point : triangle)
-            glVertex2d(point.x, point.y);
-    glEnd();
-
-    glColor4f(0.16f, 0.19f, 0.24f, 0.90f);
-    glLineWidth(2.0f);
-    glBegin(GL_LINE_LOOP);
-    for (const auto& point : obstacle.vertices)
-        glVertex2d(point.x, point.y);
-    glEnd();
-}
 } // namespace
 
 void drawGrid() {
@@ -60,6 +45,40 @@ void drawGrid() {
     }
     glEnd();
 }
+
+void drawObstacle(const PolygonObstacle& obstacle, const Color& fill) {
+    // Guardar estado actual de color, líneas y blending para no contaminar otras llamadas
+    glPushAttrib(GL_CURRENT_BIT | GL_LINE_BIT | GL_ENABLE_BIT | GL_COLOR_BUFFER_BIT);
+
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    glColor4f(fill.red, fill.green, fill.blue, fill.alpha);
+    if (!obstacle.triangles.empty()) {
+        glBegin(GL_TRIANGLES);
+        for (const auto& triangle : obstacle.triangles)
+            for (const auto& point : triangle)
+                glVertex2d(point.x, point.y);
+        glEnd();
+    } else if (obstacle.vertices.size() >= 3) {
+        // siempre es convexo
+        glBegin(GL_POLYGON);
+        for (const auto& point : obstacle.vertices)
+            glVertex2d(point.x, point.y);
+        glEnd();
+    }
+
+    glColor4f(0.16f, 0.19f, 0.24f, 0.90f);
+    glLineWidth(2.0f);
+    glBegin(GL_LINE_LOOP);
+    for (const auto& point : obstacle.vertices)
+        glVertex2d(point.x, point.y);
+    glEnd();
+
+    // Restaurar estado previo
+    glPopAttrib();
+}
+
 
 void drawObstacles(const std::vector<PolygonObstacle>& obstacles) {
     for (const auto& obstacle : obstacles)
