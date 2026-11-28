@@ -1,6 +1,6 @@
 #include "animmov.h"
 
-#include "logger.h"
+#include "core/logger.h"
 
 #include <algorithm>
 #include <cmath>

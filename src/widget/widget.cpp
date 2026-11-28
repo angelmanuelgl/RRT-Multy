@@ -1,31 +1,5 @@
-#include "widget.h"
-#include "RRTPlanner.h"
-#include "auxDraw.h"
 
-#include "logger.h"
 
-#include <QOpenGLFunctions>
-#include <QComboBox>
-#include <QFrame>
-#include <QHBoxLayout>
-#include <QKeyEvent>
-#include <QLabel>
-#include <QMouseEvent>
-#include <QPushButton>
-#include <QResizeEvent>
-#include <QShortcut>
-#include <QKeySequence>
-#include <QVBoxLayout>
-#include <QWheelEvent>
-#include <QtMath>
-#include <cmath>
-#include <QPainter>
-#include <algorithm>
-#include <cstddef>
-#include <exception>
-#include <QTextStream>
-#include <tuple>
-#include <utility>
 //Se inicializa el widget
 RRTWidget::RRTWidget(QWidget *parent)
     : QOpenGLWidget(parent),

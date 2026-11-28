@@ -1,7 +1,4 @@
-#include "window.h"
-#include "DemoScenario.h"
-#include "widget.h"
-#include "logger.h"
+
 
 //Constructor del RRTWindow, llama al contructor base QWidget *parent
 //para inicializar con su posible padre (normalmente nullptr)

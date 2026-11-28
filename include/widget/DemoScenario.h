@@ -1,6 +1,24 @@
 #pragma once
+
+
+#include "widget/DemoScenario.h"
+#include "geometry/PolygonGeometry.h"
+#include "core/logger.h"
+#include "widget/widget.h"
+#include "widget/Config.h"
+#include <geometry/Obstacle.h>
+
 #include <fstream>
-#include <Obstacle.h>
+#include <cmath>
+
+#include <QCoreApplication>
+#include <QDir>
+#include <QFileInfo>
+#include <QStringList>
+#include <exception>
+
+
+
 
 #include <string>
 #include <vector>
@@ -10,6 +28,7 @@
 #include <exception>
 #include <fstream>
 #include <utility>
+
 
 namespace DemoScenarioDefaults {
 inline constexpr float goalTolerance = 30.0f;

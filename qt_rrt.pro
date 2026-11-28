@@ -2,77 +2,70 @@ QT += core gui opengl widgets openglwidgets
 
 CONFIG += c++17
 
-# amgl // visual // Conserva la ubicacion de los datos sin depender del directorio de ejecucion.
+# Conserva la ubicacion de los datos sin depender del directorio de ejecucion.
 DEFINES += RRT_PROJECT_DIR=\\\"$$PWD\\\"
 
+# Ruta relativa hacia PQP dentro de third_party
+PQP_ROOT = $$PWD/third_party/PQP
+INCLUDEPATH += \
+    $$PQP_ROOT \
+    $$PWD/include
 
-# para incluir PQP
-# PQP_ROOT = /home/angelgl/PQP
-# LIBS += $$PQP_ROOT/lib/libPQP.a
-# PRE_TARGETDEPS += $$PQP_ROOT/lib/libPQP.a
-# INCLUDEPATH += $$PQP_ROOT/src
-
-# RUTA RELATIVA (REQUIERE /third_party/PQP )
-PQP_ROOT = third_party/PQP
-INCLUDEPATH += $$PQP_ROOT
 SOURCES += \
     $$PQP_ROOT/Build.cpp \
     $$PQP_ROOT/BV.cpp \
     $$PQP_ROOT/PQP.cpp \
     $$PQP_ROOT/TriDist.cpp \
-    src/VO.cpp \
-    src/pruebas_rapido.cpp
-
-DISTFILES += \
-    .gitignore \
-    README.md \
-    Markdown.md \
-    data/escenario1.in \
-    data/obstaculos1.in \
-    data/escenario2.in \
-    data/obstaculos2.in \
-    data/escenario3.in \
-    data/obstaculos3.in \
-    data/escenario5.in \
-    data/obstaculos5.in \
-    data/escenario6.in \
-    data/obstaculos6.in \
-    data/escenario7.in \
-    data/obstaculos7.in \
-    data/dataprueba/poligonos.in \
-    data/dataprueba/escenario1_vo.in \
-    data/dataprueba/escenario2_vo.in \
-    data/dataprueba/escenario3_vo.in
-
-
-INCLUDEPATH += include
-SOURCES += \
-    src/DemoScenario.cpp \
-    src/PQPCollision.cpp \
-    src/PolygonGeometry.cpp \
     src/main.cpp \
-    src/widget.cpp \
-    src/window.cpp \
-    src/RRTPlanner.cpp \
-    src/VelocityIntegrator.cpp \
-    src/auxDraw.cpp \
-    src/animmov.cpp \
-
-
+    src/VO.cpp \
+    src/pruebas_rapido.cpp \
+    src/draw/animmov.cpp \
+    src/draw/auxDraw.cpp \
+    src/geometry/PolygonGeometry.cpp \
+    src/geometry/PQPCollision.cpp \
+    src/RRT-multy/RRTPlanner.cpp \
+    src/RRT-multy/VelocityIntegrator.cpp \
+    src/widget/DemoScenario.cpp \
+    src/widget/widget.cpp \
+    src/widget/window.cpp
 
 HEADERS += \
-    include/DemoScenario.h \
-    include/IPlanner.h \
-    include/Obstacle.h \
-    include/PQPCollision.h \
-    include/PolygonGeometry.h \
-    include/logger.h \
-    include/widget.h \
-    include/window.h \
-    include/Config.h \
-    include/RRTPlanner.h \
-    include/VelocityIntegrator.h \
-    include/auxDraw.h \
-    include/animmov.h \
     include/VO.h \
-    include/pruebas_rapido.h
+    include/pruebas_rapido.h \
+    include/core/logger.h \
+    include/draw/animmov.h \
+    include/draw/auxDraw.h \
+    include/geometry/Obstacle.h \
+    include/geometry/PolygonGeometry.h \
+    include/geometry/PQPCollision.h \
+    include/RRT-multy/IPlanner.h \
+    include/RRT-multy/RRTPlanner.h \
+    include/RRT-multy/VelocityIntegrator.h \
+    include/widget/Config.h \
+    include/widget/DemoScenario.h \
+    include/widget/widget.h \
+    include/widget/window.h
+
+DISTFILES += \
+    README.md \
+    Markdown.md \
+    data/pruebaRRT/escenario0.in \
+    data/pruebaRRT/obstaculos0.in \
+    data/pruebaRRT/escenario1.in \
+    data/pruebaRRT/obstaculos1.in \
+    data/pruebaRRT/escenario2.in \
+    data/pruebaRRT/obstaculos2.in \
+    data/pruebaRRT/escenario3.in \
+    data/pruebaRRT/obstaculos3.in \
+    data/pruebaRRT/escenario4.in \
+    data/pruebaRRT/obstaculos4.in \
+    data/pruebaRRT/escenario5.in \
+    data/pruebaRRT/obstaculos5.in \
+    data/pruebaRRT/escenario6.in \
+    data/pruebaRRT/obstaculos6.in \
+    data/pruebaRRT/escenario7.in \
+    data/pruebaRRT/obstaculos7.in \
+    data/pruebaVO/poligonos.in \
+    data/pruebaVO/escenario1_vo.in \
+    data/pruebaVO/escenario2_vo.in \
+    data/pruebaVO/escenario3_vo.in

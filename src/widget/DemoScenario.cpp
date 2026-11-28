@@ -1,22 +1,6 @@
-#include "DemoScenario.h"
-#include "PolygonGeometry.h"
-#include "widget.h"
-#include <QCoreApplication>
-#include <QDir>
-#include <QFileInfo>
-#include <QStringList>
-#include <exception>
-#include "Config.h"
-#include "logger.h"
-#include <QStringList>
-#include <cmath>
-
-
-
-
-// -- // -- // -- // -- // -- // -- // -- // -- // -- // -- -- // -- // -- // -- // -- // -- // -- // -- // -- // -- //
-//                                                CONFIGURAR ESCENARIO
-// -- // -- // -- // -- // -- // -- // -- // -- // -- // -- -- // -- // -- // -- // -- // -- // -- // -- // -- // -- //
+// -- // -- // -- // -- // -- // -- // -- // -- // -- // -- -- // -- // -- // -- //
+//                     CONFIGURAR ESCENARIO
+// -- // -- // -- // -- // -- // -- // -- // -- // -- // -- -- // -- // -- // -- //
 
 
 void configureDemoScenario(

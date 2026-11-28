@@ -1,6 +1,10 @@
 #pragma once
-#include <QMainWindow>
+#include "core/logger.h"
+#include "widget/window.h"
+#include "widget/DemoScenario.h"
+#include "widget/widget.h"
 
+#include <QMainWindow>
 #include <string>
 
 class RRTWidget;

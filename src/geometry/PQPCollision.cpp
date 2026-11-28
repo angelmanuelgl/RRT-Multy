@@ -1,6 +1,6 @@
 #include "PQPCollision.h"
-#include "PolygonGeometry.h"
-#include "logger.h"
+#include "geometry/PolygonGeometry.h"
+#include "core/logger.h"
 
 // TODO
 #include "PQP.h"

@@ -14,11 +14,8 @@
                     V
     nuevas posiciones de los robots
 */
-#include "VelocityIntegrator.h"
-#include "logger.h"
+#include "RRT-multy/VelocityIntegrator.h"
 
-#include <algorithm>
-#include <cstddef>
 
 void VelocityIntegrator::setState(const std::vector<Config>& state)
 {

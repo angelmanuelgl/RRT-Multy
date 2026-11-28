@@ -1,6 +1,9 @@
 #pragma once
 
-#include "Config.h"
+#include "widget/Config.h"
+#include "core/logger.h"
+#include <algorithm>
+#include <cstddef>
 
 #include <vector>
 
