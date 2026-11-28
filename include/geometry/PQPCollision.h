@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Config.h"
-#include "Obstacle.h"
+#include "widget/Config.h"
+#include "geometry/Obstacle.h"
 
 #include <cstdint>
 #include <memory>

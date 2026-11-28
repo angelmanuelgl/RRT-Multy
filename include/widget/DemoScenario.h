@@ -1,34 +1,11 @@
 #pragma once
 
-
-#include "widget/DemoScenario.h"
-#include "geometry/PolygonGeometry.h"
-#include "core/logger.h"
-#include "widget/widget.h"
-#include "widget/Config.h"
-#include <geometry/Obstacle.h>
-
-#include <fstream>
-#include <cmath>
-
-#include <QCoreApplication>
-#include <QDir>
-#include <QFileInfo>
-#include <QStringList>
-#include <exception>
-
-
-
-
 #include <string>
 #include <vector>
-#include <iostream>
-#include <sstream>
 
-#include <exception>
-#include <fstream>
-#include <utility>
+#include "geometry/Obstacle.h"
 
+class RRTWidget;
 
 namespace DemoScenarioDefaults {
 inline constexpr float goalTolerance = 30.0f;
@@ -37,8 +14,6 @@ inline constexpr int maxTreeNodes = 1000000;
 inline constexpr int planningIntervalMs = 10;
 inline constexpr int eulerIntervalMs = 2000;
 }
-
-class RRTWidget;
 
 struct SceneData {
     int numRobots = 0;
@@ -60,5 +35,5 @@ bool loadScene(
 
 void configureDemoScenario(
     RRTWidget* widget,
-    const std::string& ruta = "data/escenario1.in",
-    const std::string& rutaObstaculos = "data/obstaculos1.in");
+    const std::string& ruta = "data/pruebaRRT/escenario1.in",
+    const std::string& rutaObstaculos = "data/pruebaRRT/obstaculos1.in");

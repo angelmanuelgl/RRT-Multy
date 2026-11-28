@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Obstacle.h"
+#include "geometry/Obstacle.h"
 
 // Valida y triangula
 // Lanza std::invalid_argument si no es obstaculo valido

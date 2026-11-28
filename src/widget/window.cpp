@@ -1,3 +1,9 @@
+#include "widget/window.h"
+
+#include "core/logger.h"
+#include "widget/DemoScenario.h"
+#include "widget/widget.h"
+
 
 
 //Constructor del RRTWindow, llama al contructor base QWidget *parent

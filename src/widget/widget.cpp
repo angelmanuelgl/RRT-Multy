@@ -1,3 +1,33 @@
+#include "widget/widget.h"
+
+#include "RRT-multy/RRTPlanner.h"
+#include "core/logger.h"
+#include "draw/auxDraw.h"
+
+#include <QComboBox>
+#include <QFrame>
+#include <QHBoxLayout>
+#include <QKeyEvent>
+#include <QKeySequence>
+#include <QLabel>
+#include <QMouseEvent>
+#include <QOpenGLFunctions>
+#include <QPainter>
+#include <QPushButton>
+#include <QResizeEvent>
+#include <QShortcut>
+#include <QTextStream>
+#include <QVBoxLayout>
+#include <QWheelEvent>
+#include <QtMath>
+
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <exception>
+#include <tuple>
+#include <utility>
+
 
 
 //Se inicializa el widget

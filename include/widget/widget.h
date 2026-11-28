@@ -1,43 +1,17 @@
 #pragma once
 
-// #include "IPlanner.h" //clase general // aqui esta el RTT
-#include "VelocityIntegrator.h"
-#include "animmov.h"
-#include "Obstacle.h"
-
-#include "widget.h"
-#include "RRTPlanner.h"
-#include "auxDraw.h"
-
-#include "logger.h"
-
-#include <QOpenGLFunctions>
-#include <QComboBox>
-#include <QFrame>
-#include <QHBoxLayout>
-#include <QKeyEvent>
-#include <QLabel>
-#include <QMouseEvent>
-#include <QPushButton>
-#include <QResizeEvent>
-#include <QShortcut>
-#include <QKeySequence>
-#include <QVBoxLayout>
-#include <QWheelEvent>
-#include <QtMath>
-#include <cmath>
-#include <QPainter>
-#include <algorithm>
-#include <cstddef>
-#include <exception>
-#include <QTextStream>
-#include <tuple>
-#include <utility>
+#include "RRT-multy/IPlanner.h"
+#include "RRT-multy/VelocityIntegrator.h"
+#include "draw/animmov.h"
+#include "geometry/Obstacle.h"
 
 #include <QElapsedTimer>
+#include <QOpenGLWidget>
 #include <QPoint>
 #include <QTimer>
+
 #include <memory>
+#include <vector>
 
 class QComboBox;
 class QFrame;

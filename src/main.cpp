@@ -1,18 +1,19 @@
-#include "pruebas_rapido.h"
 
-#include <QApplication>
-
-
-#include "window.h"
-#include "logger.h"
+#include "core/logger.h"
+#include "widget/window.h"
 
 #include <QApplication>
 #include <QCoreApplication>
 #include <QDir>
-
 #include <string>
 
+
+#include "pruebas_rapido.h"
 /*
+
+
+
+/**/
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
@@ -34,8 +35,8 @@ int main(int argc, char *argv[]) {
 
 
 }
-*/
-/**/
+
+/*
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
@@ -44,5 +45,5 @@ int main(int argc, char *argv[]) {
     widget.show();
 
     return app.exec();
-}
+}*/
 

@@ -1,3 +1,25 @@
+#include "widget/DemoScenario.h"
+
+#include "core/logger.h"
+#include "geometry/PolygonGeometry.h"
+#include "widget/Config.h"
+#include "widget/widget.h"
+
+#include <QCoreApplication>
+#include <QDir>
+#include <QFileInfo>
+#include <QString>
+#include <QStringList>
+
+#include <cmath>
+#include <exception>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <utility>
+#include <vector>
+
 // -- // -- // -- // -- // -- // -- // -- // -- // -- // -- -- // -- // -- // -- //
 //                     CONFIGURAR ESCENARIO
 // -- // -- // -- // -- // -- // -- // -- // -- // -- // -- -- // -- // -- // -- //

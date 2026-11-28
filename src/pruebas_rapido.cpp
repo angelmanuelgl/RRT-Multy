@@ -1,15 +1,17 @@
 #include "pruebas_rapido.h"
 
-#include "DemoScenario.h"
-#include "logger.h"
-#include "auxDraw.h"
+#include "widget/DemoScenario.h"
+#include "core/logger.h"
+#include "draw/auxDraw.h"
 
 #include <QFile>
 #include <QTextStream>
 #include <QString>
 #include <algorithm>
 #include <cmath>
+#include <string>
 #include <utility>
+#include <vector>
 
 namespace {
 PolygonObstacle defaultAgentShape(int k = 4) {
@@ -26,7 +28,7 @@ PolygonObstacle defaultAgentShape(int k = 4) {
 }
 
 PruebasRapido::PruebasRapido(QWidget* parent) : QOpenGLWidget(parent) {
-    const QString path = QString::fromStdString(encontrarPath("data/dataprueba/escenario2_vo.in"));
+    const QString path = QString::fromStdString(encontrarPath("data/pruebaVO/escenario2_vo.in"));
     QFile file(path);
     std::vector<AgentState> agents;
     if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {

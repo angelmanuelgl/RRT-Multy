@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Obstacle.h"
+#include "geometry/Obstacle.h"
 
 #include <cstddef>
 #include <vector>

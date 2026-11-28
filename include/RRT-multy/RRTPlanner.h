@@ -1,8 +1,7 @@
 #pragma once
 
-#include "IPlanner.h"
-#include "PolygonGeometry.h"
-#include "PQPCollision.h"
+#include "RRT-multy/IPlanner.h"
+#include "geometry/PQPCollision.h"
 #include <cstdint>
 #include <vector>
 

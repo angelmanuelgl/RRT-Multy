@@ -1,5 +1,5 @@
 #include "draw/auxDraw.h"
-#include "logger.h"
+#include "core/logger.h"
 #include <QOpenGLFunctions>
 
 #include <algorithm>

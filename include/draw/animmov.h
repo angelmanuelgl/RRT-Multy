@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Config.h"
+#include "widget/Config.h"
 
 #include <cstddef>
 #include <vector>
