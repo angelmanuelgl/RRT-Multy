@@ -8,12 +8,11 @@
 #include <string>
 
 
-#include "pruebas_rapido.h"
+#include "ORCA-VO/pruebas_rapido.h"
+
+
+
 /*
-
-
-
-/**/
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
@@ -35,8 +34,8 @@ int main(int argc, char *argv[]) {
 
 
 }
-
-/*
+*/
+/**/
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
@@ -45,5 +44,4 @@ int main(int argc, char *argv[]) {
     widget.show();
 
     return app.exec();
-}*/
-
+}

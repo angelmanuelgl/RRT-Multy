@@ -1,36 +1,11 @@
-#pragma once
+#ifndef ORCA_H
+#define ORCA_H
 
-#include "geometry/Obstacle.h"
+#include "ORCA-VO/VO.h"
+#include "core/logger.h"
 
 #include <cstddef>
 #include <vector>
-
-struct Vector2D {
-    double x = 0.0;
-    double y = 0.0;
-};
-
-struct AgentState {
-    PolygonObstacle shape; // Geometria centrada en (0, 0)
-    Vector2D position;
-    Vector2D velocity;
-};
-
-struct VelocityObstacle2D {
-    std::size_t agentA = 0;
-    std::size_t agentB = 0;
-    Vector2D apex; // v_B
-    Vector2D leftRay;
-    Vector2D rightRay;
-    Point2D leftTangent;
-    Point2D rightTangent;
-    std::vector<Point2D> translatedPolygon;
-    bool originInside = false;
-};
-
-// Calcula la envolvente convexa de A + B. A y B deben ser convexos.
-PolygonObstacle minkowskiSum(const PolygonObstacle& a,
-                             const PolygonObstacle& b);
 
 class LocalPlanner {
 public:
@@ -45,13 +20,19 @@ class ORCA : public LocalPlanner {
 public:
     explicit ORCA(std::vector<PolygonObstacle> staticObstacles = {});
 
-    void setAgentShapes(const std::vector<PolygonObstacle>& shapes);
+    void setAgentShapes(const std::vector<GEO::myPolygon>& shapes);
+
     void updateAgents(const std::vector<AgentState>& agents) override;
+
     std::vector<VelocityObstacle2D>
     computeVO_AB(std::size_t agentIdx) const override;
+
     void step(double deltaSeconds) override;
 
-    const std::vector<AgentState>& agents() const { return agents_; }
+    const std::vector<AgentState>& agents() const {
+        return agents_;
+    }
+
     const std::vector<PolygonObstacle>& staticObstacles() const {
         return staticObstacles_;
     }
@@ -61,7 +42,10 @@ private:
 
     std::vector<PolygonObstacle> staticObstacles_;
     std::vector<AgentState> agents_;
-    std::vector<PolygonObstacle> agentShapes_;
+    std::vector<std::vector<VelocityObstacle2D>> relativeShapes_;
+
+    std::vector<GEO::myPolygon> agentShapes_;
     std::vector<std::size_t> agentShapeIndices_;
-    std::vector<std::vector<PolygonObstacle>> relativeShapes_;
 };
+
+#endif // ORCA_H

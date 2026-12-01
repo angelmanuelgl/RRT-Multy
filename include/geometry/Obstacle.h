@@ -10,7 +10,6 @@ struct Point2D {
 };
 
 using Triangle2D = std::array<Point2D, 3>;
-
 struct PolygonObstacle {
     std::string name;
     std::vector<Point2D> vertices;

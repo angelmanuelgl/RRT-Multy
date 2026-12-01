@@ -16,13 +16,15 @@ SOURCES += \
     $$PQP_ROOT/BV.cpp \
     $$PQP_ROOT/PQP.cpp \
     $$PQP_ROOT/TriDist.cpp \
-    src/main.cpp \
-    src/VO.cpp \
-    src/pruebas_rapido.cpp \
-    src/draw/animmov.cpp \
-    src/draw/auxDraw.cpp \
+    src/ORCA-VO/Orca.cpp \
+    src/geometry/UtilsGeometry.cpp \
     src/geometry/PolygonGeometry.cpp \
     src/geometry/PQPCollision.cpp \
+    src/main.cpp \
+    src/ORCA-VO/VO.cpp \
+    src/ORCA-VO/pruebas_rapido.cpp \
+    src/draw/animmov.cpp \
+    src/draw/auxDraw.cpp \
     src/RRT-multy/RRTPlanner.cpp \
     src/RRT-multy/VelocityIntegrator.cpp \
     src/widget/DemoScenario.cpp \
@@ -30,8 +32,9 @@ SOURCES += \
     src/widget/window.cpp
 
 HEADERS += \
-    include/VO.h \
-    include/pruebas_rapido.h \
+    include/ORCA-VO/Orca.h \
+    include/ORCA-VO/VO.h \
+    include/ORCA-VO/pruebas_rapido.h \
     include/core/logger.h \
     include/draw/animmov.h \
     include/draw/auxDraw.h \
@@ -41,6 +44,7 @@ HEADERS += \
     include/RRT-multy/IPlanner.h \
     include/RRT-multy/RRTPlanner.h \
     include/RRT-multy/VelocityIntegrator.h \
+    include/geometry/UtilsGeometry.h \
     include/widget/Config.h \
     include/widget/DemoScenario.h \
     include/widget/widget.h \

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "VO.h"
+#include "ORCA-VO/Orca.h"
 
+#include <QElapsedTimer>
 #include <QOpenGLFunctions>
 #include <QOpenGLWidget>
-#include <QElapsedTimer>
 #include <QTimer>
 
 class PruebasRapido : public QOpenGLWidget, protected QOpenGLFunctions {
